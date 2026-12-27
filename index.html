@@ -220,9 +220,9 @@ $('next').onclick=function(){if(Date.now()-t0<400)return;if(++at<L.length)return
  var t={};L.forEach(function(i,j){var s=D[i].s;t[s]=t[s]||[0,0];t[s][1]++;if(hit[j])t[s][0]++});
  $('bysub').innerHTML='<table><thead><tr><th scope="col">'+'分野'+'</th><th scope="col">'+'正解'+'</th></tr></thead><tbody>'+Object.keys(S).filter(function(k){return t[k]}).map(function(k){return '<tr><td>'+S[k]+'</td><td>'+t[k][0]+' / '+t[k][1]+'</td></tr>'}).join('')+'</tbody></table>';
  $('miss').innerHTML=bad.length?'<h3>'+'まちがえた問題と答え'+'</h3><ul>'+bad.map(function(i){return '<li>'+D[i].q+'<br><strong>正解: '+D[i].c[0]+'</strong></li>'}).join('')+'</ul>':'';
- $('again').hidden=!bad.length;$('again').onclick=function(){go('wrong',mix(bad))};tr('practice_complete',{mode:mode});ui();bar(L.length,'ebar');show('end');$('endh').focus({preventScroll:true});$('app').scrollIntoView({block:'start'})};
+ $('again').hidden=!bad.length;t0=Date.now();$('again').onclick=function(){if(Date.now()-t0>=400)go('wrong',mix(bad))};tr('practice_complete',{mode:mode});ui();bar(L.length,'ebar');show('end');$('endh').focus({preventScroll:true});$('app').scrollIntoView({block:'start'})};
 function home(){h0=Date.now();ui();show('start');$('sh').focus({preventScroll:true});$('app').scrollIntoView({block:'start'})}
-$('quit').onclick=function(){if(Date.now()-t0>=400)home()};$('home').onclick=home;
+$('quit').onclick=$('home').onclick=function(){if(Date.now()-t0>=400)home()};
 $('start').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(b&&!b.disabled&&Date.now()-h0>=400)go(b.dataset.m)});
 $('want').addEventListener('click',function(e){var b=e.target.closest('[data-w]');if(!b||b.getAttribute('aria-disabled')==='true')return;b.setAttribute('aria-disabled','true');load();st.p[b.dataset.w]=1;save();tr('want_more',{type:b.dataset.w});$('wmsg').textContent='ありがとうございます。作るかどうかの参考にします。'});
 function pa(){if($('pa').firstChild)return;var h='<h3 class="ans">答えと解説</h3><ol>';
